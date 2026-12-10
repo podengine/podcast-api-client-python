@@ -1795,6 +1795,14 @@ class GetMultiplePodcastsResponsePodcastsItemVariant2Blocked(BaseModel):
     blocked_reason: str | None = Field(default=None, alias="blockedReason")
 
 
+class GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    reason: Literal["free_plan"]
+    contacts_available: bool = Field(alias="contactsAvailable")
+    upgrade_url: str = Field(alias="upgradeUrl")
+
+
 class GetMultiplePodcastsResponsePodcastsItemVariant2PodcastAffiliation(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
@@ -2035,6 +2043,9 @@ class GetMultiplePodcastsResponsePodcastsItemVariant2(BaseModel):
     title_latest: str = Field(alias="titleLatest")
     apple_id: int = Field(alias="appleId")
     blocked: GetMultiplePodcastsResponsePodcastsItemVariant2Blocked | None = None
+    contacts_withheld: GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld | None = Field(
+        default=None, alias="contactsWithheld"
+    )
     description: str | None
     emails: list[str]
     explicit_rss: bool | None = Field(alias="explicitRss")
@@ -2120,6 +2131,9 @@ class GetPodcastAllDetailsResponsePodcastContacts(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     podcast_id: str = Field(alias="podcastId")
+    contacts_withheld: GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld | None = Field(
+        default=None, alias="contactsWithheld"
+    )
     emails: list[GetPodcastAllDetailsResponsePodcastContactsEmailsItem]
     phone_numbers: list[str] = Field(alias="phoneNumbers")
     websites: list[GetPodcastAllDetailsResponsePodcastContactsWebsitesItem]
@@ -2644,6 +2658,9 @@ class GetPodcastContactsResponsePodcastContacts(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     podcast_id: str = Field(alias="podcastId")
+    contacts_withheld: GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld | None = Field(
+        default=None, alias="contactsWithheld"
+    )
     emails: list[GetPodcastAllDetailsResponsePodcastContactsEmailsItem]
     phone_numbers: list[str] = Field(alias="phoneNumbers")
     websites: list[GetPodcastAllDetailsResponsePodcastContactsWebsitesItem]
@@ -3804,6 +3821,9 @@ class SearchPodcastsResponseResultHitsItem(BaseModel):
     score: float
     podcast_description_highlights: list[str] | None = Field(default=None, alias="podcastDescriptionHighlights")
     podcast_title_highlights: list[str] | None = Field(default=None, alias="podcastTitleHighlights")
+    contacts_withheld: GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld | None = Field(
+        default=None, alias="contactsWithheld"
+    )
 
 
 class SearchPodcastsResponseResult(BaseModel):
@@ -4056,6 +4076,9 @@ class SearchEpisodesResponseResultHitsItem(BaseModel):
     score: float
     podcast_description_highlights: list[str] | None = Field(default=None, alias="podcastDescriptionHighlights")
     podcast_title_highlights: list[str] | None = Field(default=None, alias="podcastTitleHighlights")
+    contacts_withheld: GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld | None = Field(
+        default=None, alias="contactsWithheld"
+    )
     episode_description_highlights: list[str] | None = Field(default=None, alias="episodeDescriptionHighlights")
     episode_title_highlights: list[str] | None = Field(default=None, alias="episodeTitleHighlights")
     transcript_highlights: list[str] | None = Field(default=None, alias="transcriptHighlights")
