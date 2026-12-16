@@ -2365,6 +2365,9 @@ class GetPodcastAllDetailsResponsePodcastSocialMediaTwitterDataItem(BaseModel):
 class GetPodcastAllDetailsResponsePodcastSocialMedia(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
+    contacts_withheld: GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld | None = Field(
+        default=None, alias="contactsWithheld"
+    )
     podcast_id: str = Field(alias="podcastId")
     social_media_links: list[GetMultiplePodcastsResponsePodcastsItemVariant2SocialMediaLinksItem] = Field(
         alias="socialMediaLinks"
@@ -2889,6 +2892,9 @@ class GetPodcastEpisodeCatalogueResponse(BaseModel):
 class GetPodcastSocialMediaDetailsResponseSocialMediaData(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
+    contacts_withheld: GetMultiplePodcastsResponsePodcastsItemVariant2ContactsWithheld | None = Field(
+        default=None, alias="contactsWithheld"
+    )
     podcast_id: str = Field(alias="podcastId")
     social_media_links: list[GetMultiplePodcastsResponsePodcastsItemVariant2SocialMediaLinksItem] = Field(
         alias="socialMediaLinks"
